@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import gameApi from '../api/gameApi';
+import paymentApi from '../api/paymentApi';
 import ResultCard from '../components/common/ResultCard';
 import { useAuth } from '../context/AuthContext';
 
@@ -44,12 +45,21 @@ const GamePage = () => {
 
     const handleBuyTurns = async () => {
         try {
-            const data = await gameApi.buyTurns();
-            setProfile({ score: data.score, turns: data.turns });
-            alert(data.message);
+            setLoading(true);
+            // Create payment URL from backend
+            const data = await paymentApi.createPayment('Buy 5 game turns');
+
+            // Redirect to VNPAY payment page
+            if (data.paymentUrl) {
+                window.location.href = data.paymentUrl;
+            } else {
+                alert('Failed to create payment URL');
+            }
         } catch (error) {
-            console.error("Failed to buy turns", error);
-            alert("Failed to buy turns");
+            console.error("Failed to create payment", error);
+            alert("Failed to create payment. Please try again.");
+        } finally {
+            setLoading(false);
         }
     };
 
