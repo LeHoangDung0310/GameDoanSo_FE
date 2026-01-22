@@ -1,4 +1,5 @@
 import React from 'react';
+import '../css/ResultCard.css';
 
 const ResultCard = ({ result, onPlayAgain }) => {
     if (!result) return null;
@@ -38,29 +39,28 @@ const ResultCard = ({ result, onPlayAgain }) => {
     const showPlayAgain = won || remainingTurns === 0;
 
     return (
-        <div className="glass-panel fade-in" style={{
-            marginTop: '2rem',
+        <div className="glass-panel fade-in result-card-container" style={{
             background: colors.bg,
             borderColor: colors.border
         }}>
-            <h3 style={{ color: colors.text, marginBottom: '0.5rem', fontSize: '1.5rem' }}>{title}</h3>
-            <p style={{ color: 'white', marginBottom: '1rem', fontSize: '1.2rem' }}>{message}</p>
+            <h3 className="result-card-title" style={{ color: colors.text }}>{title}</h3>
+            <p className="result-card-message">{message}</p>
 
-            <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '1rem' }}>
+            <div className="result-stats">
                 <div>
-                    <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Score</span>
-                    <span style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{currentScore}</span>
+                    <span className="stat-label">Score</span>
+                    <span className="stat-value">{currentScore}</span>
                 </div>
                 <div>
-                    <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Remaining</span>
-                    <span style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{remainingTurns}</span>
+                    <span className="stat-label">Remaining</span>
+                    <span className="stat-value">{remainingTurns}</span>
                 </div>
             </div>
 
             {showPlayAgain && (
-                <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                    <p style={{ marginBottom: '1rem' }}>The number was: <span style={{ fontWeight: 'bold', color: 'var(--accent)' }}>{serverNumber}</span></p>
-                    <button onClick={onPlayAgain} className="btn btn-primary" style={{ maxWidth: '200px' }}>
+                <div className="play-again-container">
+                    <p className="play-again-message">The number was: <span className="server-number">{serverNumber}</span></p>
+                    <button onClick={onPlayAgain} className="btn btn-primary btn-play-again">
                         Play Again
                     </button>
                 </div>

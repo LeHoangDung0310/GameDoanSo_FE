@@ -1,0 +1,50 @@
+.result-card-container {
+    margin-top: 2rem;
+}
+
+.result-card-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.result-card-message {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1rem;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.play-again-container {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.play-again-message {
+    margin-bottom: 1rem;
+}
+
+.server-number {
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.btn-play-again {
+    max-width: 200px;
+}

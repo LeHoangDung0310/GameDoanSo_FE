@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import gameApi from '../api/gameApi';
 import paymentApi from '../api/paymentApi';
 import ResultCard from './ResultCard';
+import '../css/GameBoard.css';
 
 const GameBoard = ({ user, onLogout }) => {
     const [guess, setGuess] = useState('');
@@ -98,31 +99,31 @@ const GameBoard = ({ user, onLogout }) => {
     };
 
     return (
-        <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto', paddingBottom: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <div style={{ textAlign: 'left' }}>
-                    <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Hello, <span style={{ color: 'var(--accent)' }}>{user}</span></h2>
-                    <div style={{ display: 'flex', gap: '1.5rem', fontSize: '1rem', color: 'var(--text-muted)' }}>
-                        <span>🏆 Score: <b style={{ color: 'white' }}>{profile.score}</b></span>
-                        <span>🔄 Turns: <b style={{ color: 'white' }}>{profile.turns}</b></span>
+        <div className="game-board-container">
+            <div className="game-header">
+                <div className="user-info">
+                    <h2 className="user-welcome">Hello, <span style={{ color: 'var(--accent)' }}>{user}</span></h2>
+                    <div className="user-stats">
+                        <span>🏆 Score: <b className="stat-value">{profile.score}</b></span>
+                        <span>🔄 Turns: <b className="stat-value">{profile.turns}</b></span>
                     </div>
                 </div>
-                <div style={{ display: 'flex', gap: '1rem' }}>
-                    <button onClick={handleBuyTurns} className="btn btn-primary" style={{ width: 'auto', padding: '0.5rem 1rem', fontSize: '0.9rem', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}>
+                <div className="action-buttons">
+                    <button onClick={handleBuyTurns} className="btn btn-primary btn-buy-turns">
                         + Buy Turns
                     </button>
-                    <button onClick={onLogout} className="btn btn-secondary" style={{ width: 'auto', padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
+                    <button onClick={onLogout} className="btn btn-secondary btn-logout-custom">
                         Logout
                     </button>
                 </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+            <div className="game-main-grid">
                 <div className="glass-panel">
-                    <h1 className="floating" style={{ fontSize: '2.5rem' }}>Number Guessing</h1>
-                    <p style={{ marginBottom: '2rem' }}>Enter a number between 1 and 5</p>
+                    <h1 className="floating game-title">Number Guessing</h1>
+                    <p className="game-instruction">Enter a number between 1 and 5</p>
 
-                    <form onSubmit={handleGuess} style={{ display: 'flex', gap: '1rem', flexDirection: 'column' }}>
+                    <form onSubmit={handleGuess} className="guess-form">
                         <input
                             type="number"
                             min="1"
@@ -142,36 +143,36 @@ const GameBoard = ({ user, onLogout }) => {
                     </form>
 
                     {result && (
-                        <div style={{ marginTop: '2rem' }}>
+                        <div className="result-container">
                             <ResultCard result={result} onPlayAgain={handleReset} />
                         </div>
                     )}
                 </div>
 
-                <div className="glass-panel" style={{ textAlign: 'left' }}>
-                    <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: 'var(--secondary)' }}>🏆 Leaderboard</h3>
-                    <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+                <div className="glass-panel leaderboard-panel">
+                    <h3 className="leaderboard-title">🏆 Leaderboard</h3>
+                    <div className="leaderboard-list">
                         {leaderboard.length === 0 ? (
                             <p>No players yet.</p>
                         ) : (
-                            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                            <table className="leaderboard-table">
                                 <thead>
-                                    <tr style={{ borderBottom: '1px solid var(--glass-border)' }}>
-                                        <th style={{ padding: '0.5rem', textAlign: 'left' }}>#</th>
-                                        <th style={{ padding: '0.5rem', textAlign: 'left' }}>User</th>
-                                        <th style={{ padding: '0.5rem', textAlign: 'right' }}>Score</th>
+                                    <tr className="table-header-row">
+                                        <th className="table-header-cell">#</th>
+                                        <th className="table-header-cell">User</th>
+                                        <th className="table-header-cell-right">Score</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {leaderboard.map((player, index) => (
-                                        <tr key={index} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                                            <td style={{ padding: '0.75rem 0.5rem' }}>
+                                        <tr key={index} className="table-row">
+                                            <td className="table-cell">
                                                 {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1}
                                             </td>
-                                            <td style={{ padding: '0.75rem 0.5rem', fontWeight: player.username === user ? 'bold' : 'normal', color: player.username === user ? 'var(--accent)' : 'inherit' }}>
+                                            <td className={`table-cell-user ${player.username === user ? 'current-user' : ''}`}>
                                                 {player.username}
                                             </td>
-                                            <td style={{ padding: '0.75rem 0.5rem', textAlign: 'right', fontWeight: 'bold' }}>{player.score}</td>
+                                            <td className="table-cell-score">{player.score}</td>
                                         </tr>
                                     ))}
                                 </tbody>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
+import '../css/PaymentReturn.css';
 
 const PaymentReturn = () => {
     const [searchParams] = useSearchParams();
@@ -53,45 +54,33 @@ const PaymentReturn = () => {
     }, [searchParams, navigate]);
 
     return (
-        <div style={{
-            minHeight: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
-        }}>
-            <div className="glass-panel" style={{
-                maxWidth: '500px',
-                width: '90%',
-                textAlign: 'center',
-                padding: '3rem'
-            }}>
+        <div className="payment-return-container">
+            <div className="glass-panel payment-return-panel">
                 {status === 'processing' && (
                     <>
-                        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>⏳</div>
-                        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>Processing Payment</h2>
-                        <p style={{ color: 'var(--text-muted)' }}>{message}</p>
+                        <div className="payment-icon">⏳</div>
+                        <h2 className="payment-title">Processing Payment</h2>
+                        <p className="payment-message">{message}</p>
                     </>
                 )}
 
                 {status === 'success' && (
                     <>
-                        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>✅</div>
-                        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: '#10b981' }}>Payment Successful!</h2>
-                        <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>{message}</p>
-                        <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Redirecting to game...</p>
+                        <div className="payment-icon">✅</div>
+                        <h2 className="payment-title payment-title-success">Payment Successful!</h2>
+                        <p className="payment-message-success">{message}</p>
+                        <p className="payment-redirect">Redirecting to game...</p>
                     </>
                 )}
 
                 {status === 'failed' && (
                     <>
-                        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>❌</div>
-                        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: '#ef4444' }}>Payment Failed</h2>
-                        <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>{message}</p>
+                        <div className="payment-icon">❌</div>
+                        <h2 className="payment-title payment-title-failed">Payment Failed</h2>
+                        <p className="payment-message-failed">{message}</p>
                         <button
                             onClick={() => navigate('/')}
-                            className="btn btn-primary"
-                            style={{ width: 'auto', padding: '0.75rem 2rem' }}
+                            className="btn btn-primary btn-return"
                         >
                             Return to Game
                         </button>
@@ -100,13 +89,12 @@ const PaymentReturn = () => {
 
                 {status === 'error' && (
                     <>
-                        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>⚠️</div>
-                        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: '#f59e0b' }}>Verification Error</h2>
-                        <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>{message}</p>
+                        <div className="payment-icon">⚠️</div>
+                        <h2 className="payment-title payment-title-error">Verification Error</h2>
+                        <p className="payment-message-error">{message}</p>
                         <button
                             onClick={() => navigate('/')}
-                            className="btn btn-primary"
-                            style={{ width: 'auto', padding: '0.75rem 2rem' }}
+                            className="btn btn-primary btn-return"
                         >
                             Return to Game
                         </button>

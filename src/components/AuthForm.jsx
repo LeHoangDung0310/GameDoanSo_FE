@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import authApi from '../api/authApi';
+import '../css/AuthForm.css';
 
 const AuthForm = ({ onLoginSuccess }) => {
     const [isLogin, setIsLogin] = useState(true);
@@ -32,9 +33,9 @@ const AuthForm = ({ onLoginSuccess }) => {
     };
 
     return (
-        <div className="glass-panel fade-in" style={{ maxWidth: '400px', width: '100%', margin: '0 auto' }}>
+        <div className="glass-panel fade-in auth-form-container">
             <h2>{isLogin ? 'Welcome Back' : 'Create Account'}</h2>
-            <p style={{ marginBottom: '2rem' }}>
+            <p className="auth-subtitle">
                 {isLogin ? 'Enter your details to continue guessing.' : 'Start your journey to become the master.'}
             </p>
 
@@ -63,7 +64,7 @@ const AuthForm = ({ onLoginSuccess }) => {
                 </div>
 
                 {error && (
-                    <div style={{ color: '#ef4444', marginBottom: '1rem', fontSize: '0.9rem', background: 'rgba(239, 68, 68, 0.1)', padding: '0.5rem', borderRadius: '8px' }}>
+                    <div className="auth-error">
                         {error}
                     </div>
                 )}
@@ -73,12 +74,11 @@ const AuthForm = ({ onLoginSuccess }) => {
                 </button>
             </form>
 
-            <div style={{ marginTop: '1.5rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+            <div className="auth-footer">
                 {isLogin ? "Don't have an account? " : "Already have an account? "}
                 <button
-                    className="btn-text"
+                    className="btn-text auth-toggle-btn"
                     onClick={() => { setError(''); setIsLogin(!isLogin); }}
-                    style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', fontWeight: '600', textDecoration: 'underline' }}
                 >
                     {isLogin ? 'Register here' : 'Login here'}
                 </button>

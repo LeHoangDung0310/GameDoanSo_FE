@@ -1,0 +1,139 @@
+.game-board-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.user-info {
+    text-align: left;
+}
+
+.user-welcome {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.user-stats {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    color: white;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-buy-turns {
+    width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.btn-logout-custom {
+    width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.game-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* Responsive grid for smaller screens */
+@media (max-width: 768px) {
+    .game-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.game-title {
+    font-size: 2.5rem;
+}
+
+.game-instruction {
+    margin-bottom: 2rem;
+}
+
+.guess-form {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+}
+
+.result-container {
+    margin-top: 2rem;
+}
+
+.leaderboard-panel {
+    text-align: left;
+}
+
+.leaderboard-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--secondary);
+}
+
+.leaderboard-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-header-row {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.table-header-cell {
+    padding: 0.5rem;
+    text-align: left;
+}
+
+.table-header-cell-right {
+    padding: 0.5rem;
+    text-align: right;
+}
+
+.table-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-cell {
+    padding: 0.75rem 0.5rem;
+}
+
+.table-cell-user {
+    padding: 0.75rem 0.5rem;
+}
+
+.table-cell-score {
+    padding: 0.75rem 0.5rem;
+    text-align: right;
+    font-weight: bold;
+}
+
+.current-user {
+    font-weight: bold;
+    color: var(--accent);
+}
